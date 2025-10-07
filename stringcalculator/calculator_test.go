@@ -11,7 +11,7 @@ func TestZeroedString(t *testing.T) {
 func assertNoError(t *testing.T, err error) {
 	t.Helper()
 	if err != nil {
-		t.Fatalf("Should not produce errors")
+		t.Fatalf("Should not produce errors. Produced: %s", err)
 	}
 }
 
@@ -26,4 +26,10 @@ func TestSingleNumber(t *testing.T) {
 	n, err := Add("2")
 	assertNoError(t, err)
 	assertEquals(t, n, 2)
+}
+
+func TestTwoNumber(t *testing.T) {
+	n, err := Add("4,5")
+	assertNoError(t, err)
+	assertEquals(t, n, 9)
 }
