@@ -1,5 +1,10 @@
 package stringcalculator
 
+import "strconv"
+
 func Add(numbers string) (int, error) {
-	return 0, nil
+	if len(numbers) == 0 {
+		return 0, nil
+	}
+	return strconv.Atoi(numbers)
 }
