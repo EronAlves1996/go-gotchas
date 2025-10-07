@@ -70,3 +70,9 @@ func TestNewLiner(t *testing.T) {
 	assertNoError(t, err)
 	assertEquals(t, n, 6)
 }
+
+func TestWithCustomDelimiter(t *testing.T) {
+	n, err := Add("//;\n1;2;4")
+	assertNoError(t, err)
+	assertEquals(t, n, 7)
+}
