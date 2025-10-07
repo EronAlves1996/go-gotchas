@@ -17,7 +17,7 @@ func Add(numbers string) (int, error) {
 		delimiter = string(numbers[2])
 		parseableString = numbers[4:]
 	}
-	rg := regexp.MustCompile(fmt.Sprintf("[%s|\n]", delimiter))
+	rg := regexp.MustCompile(fmt.Sprintf("[%s\n]", delimiter))
 	splited := rg.Split(parseableString, -1)
 	result := 0
 	for _, v := range splited {
