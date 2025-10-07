@@ -64,3 +64,9 @@ func TestMoreNumbers(t *testing.T) {
 		})
 	}
 }
+
+func TestNewLiner(t *testing.T) {
+	n, err := Add("1\n2,3")
+	assertNoError(t, err)
+	assertEquals(t, n, 6)
+}
