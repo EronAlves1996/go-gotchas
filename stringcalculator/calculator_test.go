@@ -1,6 +1,9 @@
 package stringcalculator
 
-import "testing"
+import (
+	"fmt"
+	"testing"
+)
 
 func TestZeroedString(t *testing.T) {
 	n, err := Add("")
@@ -32,4 +35,32 @@ func TestTwoNumber(t *testing.T) {
 	n, err := Add("4,5")
 	assertNoError(t, err)
 	assertEquals(t, n, 9)
+}
+
+func TestMoreNumbers(t *testing.T) {
+	table := []struct {
+		input  string
+		result int
+	}{
+		{
+			input:  "2,2,6,7",
+			result: 17,
+		},
+		{
+			input:  "1,21,6,1,0,1",
+			result: 30,
+		},
+		{
+			input:  "4,1,2,9,10",
+			result: 26,
+		},
+	}
+
+	for i, el := range table {
+		t.Run(fmt.Sprintf("subtest %d", i), func(t *testing.T) {
+			n, err := Add(el.input)
+			assertNoError(t, err)
+			assertEquals(t, n, el.result)
+		})
+	}
 }
