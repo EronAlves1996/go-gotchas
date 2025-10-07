@@ -1,6 +1,7 @@
 package stringcalculator
 
 import (
+	"errors"
 	"fmt"
 	"regexp"
 	"strconv"
@@ -23,6 +24,9 @@ func Add(numbers string) (int, error) {
 		r, err := strconv.Atoi(v)
 		if err != nil {
 			return 0, err
+		}
+		if r < 0 {
+			return 0, errors.New("negatives not allowed")
 		}
 		result += r
 	}

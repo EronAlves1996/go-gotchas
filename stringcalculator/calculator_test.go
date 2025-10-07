@@ -76,3 +76,10 @@ func TestWithCustomDelimiter(t *testing.T) {
 	assertNoError(t, err)
 	assertEquals(t, n, 7)
 }
+
+func TestWithNegatives(t *testing.T) {
+	_, err := Add("-2,2,1,-5")
+	if err == nil {
+		t.Fatalf("Expected error")
+	}
+}
